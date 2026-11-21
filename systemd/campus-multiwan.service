@@ -1,0 +1,18 @@
+[Unit]
+Description=Campus multi-WAN IPv4 router
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+RuntimeDirectory=campus-multiwan
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+ExecStart=/opt/campus-multiwan/campus-multiwan run
+ExecStopPost=/opt/campus-multiwan/campus-multiwan cleanup
+KillMode=mixed
+TimeoutStopSec=60s
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

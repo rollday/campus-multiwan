@@ -1,0 +1,22 @@
+# Choose the dedicated wall-port and LAN interfaces shown by ip -br link.
+wan_port = "eth0"
+lan_port = "eth1"
+lan_address = "192.168.88.1/24"
+dhcp_start = "192.168.88.100"
+dhcp_end = "192.168.88.199"
+dns_servers = ["223.5.5.5"]
+transit_network = "10.253.90.0/24"
+
+# Replace the example origin with the one shown by your campus login page.
+portal_origin = "http://192.0.2.20"
+probe_url = "http://connectivitycheck.gstatic.com/generate_204"
+# probe_ip = "203.0.113.10"  # Optional, when the host cannot resolve the probe hostname.
+
+[[wan]]
+mac = "02:11:22:33:44:01"
+
+[[wan]]
+mac = "02:11:22:33:44:02"
+
+[[wan]]
+mac = "02:11:22:33:44:03"
